@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In His Time — 가사 해석 & 문법 해설</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+KR:wght@400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f14;
+    --bg2: #13151d;
+    --bg3: #1a1d28;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --text: #e8e4d9;
+    --text-muted: #8c8678;
+    --text-dim: #5a5650;
+    --accent: #7a9fc2;
+    --accent-dim: rgba(122,159,194,0.12);
+    --border: rgba(201,168,76,0.2);
+    --border-dim: rgba(255,255,255,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Serif KR', serif;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* 배경 텍스처 */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 80% 80%, rgba(122,159,194,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 32px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 헤더 */
+  .header {
+    text-align: center;
+    padding-bottom: 52px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    margin-top: 8px;
+  }
+
+  .header-verse {
+    margin-top: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--text-muted);
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+    text-align: left;
+    display: inline-block;
+  }
+
+  /* 섹션 타이틀 */
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* 가사 + 번역 카드 */
+  .lyric-block {
+    margin-bottom: 48px;
+  }
+
+  .lyric-card {
+    background: var(--bg2);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    transition: border-color 0.3s;
+  }
+
+  .lyric-card:hover {
+    border-color: var(--border);
+  }
+
+  .lyric-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .lyric-en {
+    padding: 20px 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.7;
+    border-right: 1px solid var(--border-dim);
+  }
+
+  .lyric-ko {
+    padding: 20px 24px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+  }
+
+  .lyric-chorus {
+    border-color: rgba(201,168,76,0.3);
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), var(--bg2));
+  }
+
+  .lyric-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    padding: 10px 24px 0;
+  }
+
+  /* 문법 해설 */
+  .grammar-block {
+    margin-bottom: 48px;
+  }
+
+  .grammar-item {
+    background: var(--bg2);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .grammar-item::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    opacity: 0.5;
+    border-radius: 3px 0 0 3px;
+  }
+
+  .grammar-item:hover {
+    border-color: var(--border);
+    background: var(--bg3);
+  }
+
+  .grammar-item:hover::before {
+    opacity: 1;
+  }
+
+  .grammar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .grammar-sentence {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    line-height: 1.4;
+  }
+
+  .grammar-sentence mark {
+    background: var(--gold-dim);
+    color: var(--gold-light);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-style: normal;
+  }
+
+  .grammar-ko {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .grammar-point {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .grammar-point:last-child { margin-bottom: 0; }
+
+  .grammar-point .dot {
+    color: var(--gold);
+    font-size: 18px;
+    line-height: 1.4;
+    flex-shrink: 0;
+  }
+
+  .grammar-point .content {
+    color: var(--text);
+  }
+
+  .grammar-point .content strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  .grammar-point .content code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* 구조 요약 표 */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .summary-table thead tr {
+    background: var(--gold-dim);
+  }
+
+  .summary-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .summary-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-dim);
+    vertical-align: top;
+  }
+
+  .summary-table tr:last-child td { border-bottom: none; }
+
+  .summary-table td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gold-light);
+    white-space: nowrap;
+  }
+
+  .summary-table td:nth-child(2) {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  .summary-table td:nth-child(3) {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .summary-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .summary-card {
+    background: var(--bg2);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    padding: 8px;
+    overflow: hidden;
+  }
+
+  /* 푸터 */
+  .footer {
+    text-align: center;
+    margin-top: 72px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-dim);
+    font-family: 'DM Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 36px; }
+    .lyric-row { grid-template-columns: 1fr; }
+    .lyric-en { border-right: none; border-bottom: 1px solid var(--border-dim); }
+    .container { padding: 40px 20px 80px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-label">찬양 가사 해석 &amp; 문법 해설</div>
+    <h1><em>In His Time</em></h1>
+    <div class="header-sub">Diane Ball, 1978</div>
+    <div class="header-verse">
+      "He has made everything beautiful in its time."<br>
+      그가 모든 것을 때를 따라 아름답게 하셨고 — 전도서 3:11
+    </div>
+  </div>
+
+  <!-- 가사 해석 -->
+  <div class="lyric-block">
+    <div class="section-title">가사 해석</div>
+
+    <!-- Verse 1 -->
+    <div class="lyric-card lyric-chorus">
+      <div class="lyric-label">Chorus</div>
+      <div class="lyric-row">
+        <div class="lyric-en">
+          In his time, in his time<br>
+          He makes all things beautiful<br>
+          In his time
+        </div>
+        <div class="lyric-ko">
+          그분의 때에, 그분의 때에<br>
+          그분은 모든 것을 아름답게 하시네<br>
+          그분의 때에
+        </div>
+      </div>
+    </div>
+
+    <!-- Verse 1 -->
+    <div class="lyric-card">
+      <div class="lyric-label">Verse 1</div>
+      <div class="lyric-row">
+        <div class="lyric-en">
+          Lord please show me everyday<br>
+          As you're teaching me your way<br>
+          That you do just what you say<br>
+          In your time
+        </div>
+        <div class="lyric-ko">
+          주님, 날마다 가르쳐 주소서<br>
+          주님의 길로 인도하실 때<br>
+          말씀하신 것을 정확히 이루심을 알게 하소서<br>
+          주님의 때에
+        </div>
+      </div>
+    </div>
+
+    <!-- Chorus 2 -->
+    <div class="lyric-card lyric-chorus">
+      <div class="lyric-label">Chorus</div>
+      <div class="lyric-row">
+        <div class="lyric-en">
+          In your time, in your time<br>
+          You make all things beautiful<br>
+          In your time
+        </div>
+        <div class="lyric-ko">
+          주님의 때에, 주님의 때에<br>
+          주님은 모든 것을 아름답게 하시네<br>
+          주님의 때에
+        </div>
+      </div>
+    </div>
+
+    <!-- Verse 2 -->
+    <div class="lyric-card">
+      <div class="lyric-label">Verse 2</div>
+      <div class="lyric-row">
+        <div class="lyric-en">
+          Lord my life to you I bring<br>
+          May each song I have to sing<br>
+          Be to you a lovely thing<br>
+          In your time
+        </div>
+        <div class="lyric-ko">
+          주님, 제 삶을 드립니다<br>
+          제가 부르는 모든 노래가<br>
+          주님께 아름다운 예배가 되기를<br>
+          주님의 때에
+        </div>
+      </div>
+    </div>
+
+    <!-- Outro -->
+    <div class="lyric-card">
+      <div class="lyric-label">Outro</div>
+      <div class="lyric-row">
+        <div class="lyric-en">
+          Be to you a lovely thing<br>
+          In your time
+        </div>
+        <div class="lyric-ko">
+          주님께 아름다운 예배가 되기를<br>
+          주님의 때에
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 문법 해설 -->
+  <div class="grammar-block">
+    <div class="section-title">문법 해설</div>
+
+    <!-- 1 -->
+    <div class="grammar-item">
+      <div class="grammar-num">Point 01</div>
+      <div class="grammar-sentence"><mark>In his time</mark> / <mark>In your time</mark></div>
+      <div class="grammar-ko">"그분의 때에" / "주님의 때에"</div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><strong>In + 소유격 + time</strong> 구조. 전치사 <code>in</code>은 시간의 범위·틀 안에 있음을 나타냄.</span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><code>his → your</code> 로 바뀌는 것은 <strong>3인칭(그분) → 2인칭(주님) 직접 호칭 전환</strong>. 찬양에서 자주 쓰이는 화자 이동 기법.</span>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="grammar-item">
+      <div class="grammar-num">Point 02</div>
+      <div class="grammar-sentence">He <mark>makes all things beautiful</mark></div>
+      <div class="grammar-ko">"그분은 모든 것을 아름답게 하시네"</div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><strong>make + 목적어 + 형용사</strong> — 5형식 구문. "~을 …하게 만들다"</span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content">전도서 3:11 <em>"He has made everything beautiful in its time"</em> 을 직접 인용한 표현.</span>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="grammar-item">
+      <div class="grammar-num">Point 03</div>
+      <div class="grammar-sentence">Lord please <mark>show me</mark> everyday</div>
+      <div class="grammar-ko">"주님, 날마다 보여주소서"</div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><strong>show + 간접목적어(me) + 직접목적어</strong> — 4형식 구문. 직접목적어는 뒤따르는 <code>that</code>절.</span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><code>please</code>는 명령문을 부드럽게 만드는 삽입 부사. <code>everyday</code>는 여기서 부사구 <strong>every day</strong>(매일)의 의미로 사용.</span>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="grammar-item">
+      <div class="grammar-num">Point 04</div>
+      <div class="grammar-sentence"><mark>As</mark> you're teaching me your way</div>
+      <div class="grammar-ko">"주님의 길을 가르쳐 주실 때"</div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><code>as</code>는 <strong>동시성을 나타내는 접속사</strong> — "~하실 때, ~하시면서"</span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><strong>teach + me + your way</strong> — 4형식. "나에게 주님의 길을 가르치다"</span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><strong>현재진행형(are teaching)</strong> — 지금 이 순간에도 계속되는 가르침을 강조.</span>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="grammar-item">
+      <div class="grammar-num">Point 05</div>
+      <div class="grammar-sentence">show me <mark>that</mark> you do just what you say</div>
+      <div class="grammar-ko">"말씀하신 것을 정확히 이루심을 알게 하소서"</div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content">여기서 <code>that</code>은 관계대명사가 아닌 <strong>명사절을 이끄는 접속사</strong>.</span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content">구조: <strong>show + me(간접목적어) + that절(직접목적어)</strong> — "~임을 내게 보여주소서"</span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><code>what you say</code>는 선행사 포함 관계대명사절 — "말씀하신 것". <code>just</code>는 부사로 "정확히, 딱"의 의미.</span>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="grammar-item">
+      <div class="grammar-num">Point 06</div>
+      <div class="grammar-sentence">Lord <mark>my life to you I bring</mark></div>
+      <div class="grammar-ko">"주님, 제 삶을 드립니다"</div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content">원래 어순: <em>I bring my life to you</em></span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><strong>시적 도치(Poetic Inversion)</strong> — 목적어와 부사구를 앞으로 이동. 찬양·시에서 운율과 강조를 위해 자주 사용.</span>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="grammar-item">
+      <div class="grammar-num">Point 07</div>
+      <div class="grammar-sentence"><mark>May</mark> each song I have to sing <mark>be</mark> to you a lovely thing</div>
+      <div class="grammar-ko">"제가 부르는 모든 노래가 주님께 아름다운 예배가 되기를"</div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><strong>May + 주어 + 동사원형</strong> — 기원문(소원·간구). "~이 되기를 바랍니다"</span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><em>each song (that) I have to sing</em> — 목적격 관계대명사 <code>that</code> 생략.</span>
+      </div>
+      <div class="grammar-point">
+        <span class="dot">·</span>
+        <span class="content"><em>be to you a lovely thing</em> 역시 <strong>시적 도치</strong>. 원래 어순: <em>be a lovely thing to you</em></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 구조 요약 -->
+  <div>
+    <div class="section-title">전체 문법 구조 요약</div>
+    <div class="summary-card">
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>구문</th>
+            <th>문법 유형</th>
+            <th>핵심</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>In his time</td>
+            <td>전치사구</td>
+            <td>시간의 범위·틀을 나타내는 in</td>
+          </tr>
+          <tr>
+            <td>makes all things beautiful</td>
+            <td>5형식</td>
+            <td>make + O + 형용사(OC)</td>
+          </tr>
+          <tr>
+            <td>show me / teach me</td>
+            <td>4형식</td>
+            <td>동사 + 간접목적어 + 직접목적어</td>
+          </tr>
+          <tr>
+            <td>as you're teaching</td>
+            <td>접속사 + 현재진행</td>
+            <td>동시성 강조, 계속되는 가르침</td>
+          </tr>
+          <tr>
+            <td>that you do just…</td>
+            <td>명사절 접속사 that</td>
+            <td>show의 직접목적어 역할</td>
+          </tr>
+          <tr>
+            <td>my life to you I bring</td>
+            <td>시적 도치</td>
+            <td>운율·강조를 위한 어순 전환</td>
+          </tr>
+          <tr>
+            <td>May each song… be</td>
+            <td>기원문</td>
+            <td>May + 주어 + 동사원형</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    In His Time · Diane Ball · 전도서 3:11
+  </div>
+
+</div>
+</body>
+</html>
